@@ -53,7 +53,7 @@ def main():
     #print(cal)
 
     print("El promedio de las calificaciones es " + str(calcular_promedio(cal)))
-    apro, repro = determinar_estado(cal, 7)
+    apro, repro = determinar_estado(cal, 5.0)
     
     mat_apro = "Las materias aprobadas son: "
     for i in apro:
@@ -68,5 +68,6 @@ def main():
     min, max = encontrar_extremos(cal)
     print("La materia con mejor calificacion es " + nom[max])
     print("La materia con peor calificacion es " + nom[min])
-    
-main()
+
+if __name__ == "__main__":
+    main()
