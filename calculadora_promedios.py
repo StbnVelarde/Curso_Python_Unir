@@ -8,10 +8,20 @@ def ingresar_calificaciones():
         materia = ""
         calificacion = -1
         while materia == "":
-            materia = input("Ingrese el nombre de la materia:")
+            materia = input("Ingrese el nombre de la materia: ")
+            if materia == "":
+                print("El nombre de la materia no puede estar vacío.")
+                continue
         nombres.append(materia)
-        while calificacion < 0 or calificacion > 10:
-            print("La calificación tiene que ser entre 0 y 10")
+        while True:
+            try:
+                calificacion = float(input("Ingrese la calificacion de la materia " + materia + ":"))
+                if 0 <= calificacion <= 10:
+                    break
+                else:
+                    print("Error: la calificación debe estar entre 0 y 10.")
+            except ValueError:
+                print("Error: debe ingresar un número válido.")
             calificacion = float(input("Ingrese la calificacion de la materia " + materia + ":"))
         calificaciones.append(calificacion)
         while True:
@@ -52,6 +62,11 @@ def main():
     #print(nom)
     #print(cal)
 
+    if len(nom) == 0:
+        print("No se ha ingresado materia alguna.")
+        return
+
+    
     print("El promedio de las calificaciones es " + str(calcular_promedio(cal)))
     apro, repro = determinar_estado(cal, 5.0)
     
