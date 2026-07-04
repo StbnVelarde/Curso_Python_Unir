@@ -2,37 +2,46 @@ def ingresar_calificaciones():
     nombres = []
     calificaciones = []
     
-    continuar = "s"
-    
     while True:
+        # Permite salir de inmediato si la lista está vacía en la primera iteración
+        if len(nombres) == 0:
+            opcion_inicial = input("¿Desea ingresar una materia? Si(s) o No(n): ").lower()
+            if opcion_inicial == "n":
+                return nombres, calificaciones
+
         materia = ""
-        calificacion = -1
         while materia == "":
-            materia = input("Ingrese el nombre de la materia: ")
+            materia = input("Ingrese el nombre de la materia: ").strip()
             if materia == "":
                 print("El nombre de la materia no puede estar vacío.")
-                continue
-        nombres.append(materia)
+        
         while True:
             try:
-                calificacion = float(input("Ingrese la calificacion de la materia " + materia + ":"))
+                # Se eliminó la línea duplicada que causaba el error fuera del bloque try
+                calificacion = float(input(f"Ingrese la calificación de la materia {materia}: "))
                 if 0 <= calificacion <= 10:
                     break
                 else:
                     print("Error: la calificación debe estar entre 0 y 10.")
             except ValueError:
                 print("Error: debe ingresar un número válido.")
-            calificacion = float(input("Ingrese la calificacion de la materia " + materia + ":"))
+        
+        # Las inserciones a las listas se hacen sincronizadas al validar ambos datos
+        nombres.append(materia)
         calificaciones.append(calificacion)
+        
         while True:
-            continuar = input("Desea continuar: Si(s) o No(n)")
+            continuar = input("¿Desea continuar ingresando materias? Si(s) o No(n): ").lower()
             if continuar == "n":
                 return nombres, calificaciones 
-            elif continuar =="s":
+            elif continuar == "s":
                 break
             
 def calcular_promedio(calificaciones):  
-    return sum(calificaciones)/len(calificaciones)         
+    # Corrección: Validación para evitar ZeroDivisionError si la lista está vacía
+    if not calificaciones:
+        return 0.0
+    return sum(calificaciones) / len(calificaciones)         
     
 def determinar_estado(calificaciones, umbral = 5.0):
     aprobadas = []
@@ -47,42 +56,53 @@ def determinar_estado(calificaciones, umbral = 5.0):
     return aprobadas, reprobadas
 
 def encontrar_extremos(calificaciones):
-    min = 0
-    max = 0
+    # Corrección de estilo: Evitar sombrear las funciones nativas min() y max() de Python
+    idx_min = 0
+    idx_max = 0
     for i in range(len(calificaciones)):
-        if calificaciones[i] < calificaciones[min]:
-            min = i
-        if calificaciones[i] > calificaciones[max]:
-            max = i
+        if calificaciones[i] < calificaciones[idx_min]:
+            idx_min = i
+        if calificaciones[i] > calificaciones[idx_max]:
+            idx_max = i
             
-    return min, max
+    return idx_min, idx_max
 
 def main():
     nom, cal = ingresar_calificaciones()
-    #print(nom)
-    #print(cal)
 
+    # Caso especial: Lista vacía al inicio (Ahora sí es accesible)
     if len(nom) == 0:
-        print("No se ha ingresado materia alguna.")
+        print("\nNo se ha ingresado materia alguna.")
         return
 
-    
-    print("El promedio de las calificaciones es " + str(calcular_promedio(cal)))
+    # Corrección: Mostrar de forma explícita el listado completo de materias con sus notas
+    print("\n========================================")
+    print("      RESUMEN COMPLETO DE MATERIAS      ")
+    print("========================================")
+    for i in range(len(nom)):
+        print(f"- {nom[i]}: {cal[i]:.2f}")
+    print("========================================\n")
+
+    # Cálculos y resultados principales
+    print(f"El promedio de las calificaciones es: {calcular_promedio(cal):.2f}")
     apro, repro = determinar_estado(cal, 5.0)
     
-    mat_apro = "Las materias aprobadas son: "
-    for i in apro:
-        mat_apro = mat_apro + nom[i] + ", " 
-    print(mat_apro[:-2])
+    # Manejo robusto en caso de que no haya aprobadas o reprobadas para evitar strings vacíos
+    if apro:
+        mat_apro = "Las materias aprobadas son: " + ", ".join([nom[i] for i in apro])
+        print(mat_apro)
+    else:
+        print("No hay materias aprobadas.")
+        
+    if repro:
+        mat_repro = "Las materias reprobadas son: " + ", ".join([nom[i] for i in repro])
+        print(mat_repro)
+    else:
+        print("No hay materias reprobadas.")
     
-    mat_repro = "Las materias reprobadas son: "
-    for i in repro:
-        mat_repro = mat_repro + nom[i] + ", " 
-    print(mat_repro[:-2])
-    
-    min, max = encontrar_extremos(cal)
-    print("La materia con mejor calificacion es " + nom[max])
-    print("La materia con peor calificacion es " + nom[min])
+    idx_min, idx_max = encontrar_extremos(cal)
+    print(f"La materia con mejor calificación es {nom[idx_max]} ({cal[idx_max]})")
+    print(f"La materia con peor calificación es {nom[idx_min]} ({cal[idx_min]})")
 
 if __name__ == "__main__":
     main()
