@@ -61,3 +61,5 @@ Implementación correcta de los cálculos de promedio, determinación de aprobad
 Validación de entrada y manejo de errores
 20%
 Validación adecuada de las entradas del usuario (calificaciones entre 0 y 10, conversión de tipos) y manejo de posibles errores o casos especiales.
+
+Terminado
