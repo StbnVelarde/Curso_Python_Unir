@@ -111,7 +111,7 @@ def menu_principal(inventario):
             print(inventario.listar_productos())
             
         elif respuesta == "4":
-            suma = inventario.calcular_valor_inventario
+            suma = inventario.calcular_valor_inventario()
             print("El total del inventario es " + str(suma))
             
         elif respuesta == "5":
