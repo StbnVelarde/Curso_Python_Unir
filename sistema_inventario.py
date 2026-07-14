@@ -1,6 +1,13 @@
 class Producto:
     
     def __init__(self, nombre, precio, cantidad):
+        if not isinstance(nombre, str):
+            raise TypeError("El nombre deber ser una cadena de texto")
+        if not isinstance(precio, (int, float)):
+            raise TypeError("El precio debe ser un número")
+        if not isinstance(cantidad, int):
+            raise TypeError("La cantidad debe ser un número entero")
+        
         if not nombre.strip():
             raise ValueError("El nombre del producto no puede estar vacio")
         if precio < 0:
@@ -13,11 +20,15 @@ class Producto:
         self.cantidad = cantidad
     
     def actualizar_precio(self, nuevo_precio):
+        if not isinstance(nuevo_precio, (int, float)):
+            raise TypeError("El precio debe ser un número")
         if nuevo_precio < 0:
             raise ValueError("El precio no puede ser menor que cero")
         self.precio = nuevo_precio
         
     def actualizar_cantidad(self, nueva_cantidad):
+        if not isinstance(nueva_cantidad, int):
+            raise TypeError("El cantidad debe ser un número entero")
         if nueva_cantidad < 0:
             raise ValueError("La camtidad no puede ser menor que cero")
         self.cantidad = nueva_cantidad
@@ -34,12 +45,14 @@ class Inventario:
         self.lista_productos = []
     
     def agregar_producto(self, producto):
+        if not isinstance(producto, Producto):
+            raise TypeError("Solo se pueden agregar ojetos de la clase Producto")
         self.lista_productos.append(producto)
         print(f"¡Producto '{producto.nombre}' agregado con éxito!")
             
     def buscar_producto(self, nombre):
         for prod in self.lista_productos:
-            if prod.nombre.lower() == nombre.lower:
+            if prod.nombre.lower() == nombre.lower():
                 return prod
         return None
             
@@ -67,17 +80,22 @@ def menu_principal(inventario):
         print("3. Listar productos")
         print("4. Calcular valor total del inventario")
         print("5. Salir")
+        
         respuesta = input("Ingrese el numeró de la opción")
+        
         if respuesta == "1":
             try:
                 nombre = input("Ingrese el nombre del producto")
-                precio = input("Ingrese el precio del producto")
-                cantidad = input("Ingrese el cantidad del producto")
+                precio = float(input("Ingrese el precio del producto"))
+                cantidad = int(input("Ingrese el cantidad del producto"))
                 nuevo_prod = Producto(nombre, precio, cantidad)
                 inventario.agregar_producto(nuevo_prod)
                 print("Producto agregado")
             except ValueError:
                 print("Error en los datos. Intente de nuevo.")
+            except TypeError:
+                print("Error de tipo. Intente de nuevo.")
+                
         elif respuesta == "2":
             nombre = input("Ingrese el nombre del producto buscado")
             producto_encontrado = inventario.buscar_producto(nombre)
@@ -87,15 +105,19 @@ def menu_principal(inventario):
                 print(producto_encontrado)
             else:
                 print("Producto no encontrado.")
+                
         elif respuesta == "3":
             print("\n--- Lista de Productos ---")
             print(inventario.listar_productos())
+            
         elif respuesta == "4":
             suma = inventario.calcular_valor_inventario
             print("El total del inventario es " + str(suma))
+            
         elif respuesta == "5":
             print("Saliendo del sistema... ¡Hasta luego!")
             break
+        
         else:
             print("El valor ingresado es incorrecto, vuelva a intentar")
             
